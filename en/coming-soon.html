@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coming Soon | AtriaL</title>
+<meta name="description" content="AtriaL — The service detail page is currently being prepared. In Preparation." />
+<link rel="icon" type="image/png" href="../AtriaL_logo.png" />
+<link rel="alternate" hreflang="en" href="../en/coming-soon.html" />
+<link rel="alternate" hreflang="ja" href="../coming-soon.html" />
+<link rel="alternate" hreflang="x-default" href="../coming-soon.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#eef4fe;
+    --ink:#0e1726;
+    --ink-soft:#51607a;
+    --blue:#2563eb;
+    --blue-deep:#1b3aa7;
+    --blue-light:#8ec5ff;
+    --line:rgba(14,23,38,0.10);
+    --grad:linear-gradient(118deg,#1b3aa7 0%,#2f6bf0 48%,#8ec5ff 100%);
+    --latin:"Sora",sans-serif;
+    --jp:"Zen Kaku Gothic New",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--latin);background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px clamp(20px,5vw,64px);
+    background:rgba(255,255,255,0.72);backdrop-filter:saturate(140%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .brand img{height:30px;width:auto;}
+  .nav{display:flex;gap:clamp(12px,2.2vw,30px);}
+  .nav a{font-family:var(--latin);font-size:.82rem;font-weight:500;color:var(--ink-soft);text-decoration:none;letter-spacing:.03em;position:relative;padding-bottom:3px;}
+  .nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--grad);transition:width .35s ease;}
+  .nav a:hover{color:var(--ink);}
+  .nav a:hover::after{width:100%;}
+  @media(max-width:820px){.nav{display:none;}}
+
+  /* ---------- language switcher ---------- */
+  .hdr-end{display:flex;align-items:center;gap:clamp(14px,2.4vw,28px);}
+  .lang-switch{display:inline-flex;align-items:center;gap:6px;font-family:var(--latin);font-size:.78rem;font-weight:500;letter-spacing:.06em;}
+  .lang-switch a{color:var(--ink-soft);text-decoration:none;transition:color .25s;padding:3px 2px;}
+  .lang-switch a:hover{color:var(--blue);}
+  .lang-switch a.active{color:var(--ink);font-weight:700;}
+  .lang-switch .sep{color:var(--ink-soft);opacity:.4;font-weight:300;}
+
+  main{
+    min-height:100svh;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;
+    padding:140px clamp(20px,6vw,90px) 100px;
+    position:relative;overflow:hidden;
+  }
+  .bg{position:absolute;inset:0;z-index:0;pointer-events:none;}
+  .bg .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;}
+  .bg .b1{width:48vw;height:48vw;max-width:620px;max-height:620px;top:-12%;right:-8%;background:radial-gradient(circle,#bcd8ff,transparent 68%);}
+  .bg .b2{width:42vw;height:42vw;max-width:520px;max-height:520px;bottom:-16%;left:-10%;background:radial-gradient(circle,#dbe8ff,transparent 70%);}
+
+  .inner{position:relative;z-index:1;max-width:720px;}
+  .tag{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--blue);color:var(--blue-deep);font-family:var(--latin);font-size:.72rem;font-weight:600;letter-spacing:.22em;padding:7px 16px;border-radius:999px;text-transform:uppercase;background:rgba(37,99,235,.05);}
+  .tag .dot{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:pulse 2.2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+
+  .svc-no{margin-top:36px;font-family:var(--latin);font-size:1rem;font-weight:600;letter-spacing:.18em;color:var(--blue);text-transform:uppercase;}
+  h1{
+    margin-top:14px;
+    font-family:var(--latin);font-weight:700;
+    font-size:clamp(1.7rem,4.2vw,2.6rem);line-height:1.35;letter-spacing:-.01em;
+    overflow-wrap:break-word;
+  }
+  h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .phr{display:inline-block;white-space:nowrap;}
+
+  p.lead{
+    margin-top:22px;color:var(--ink-soft);
+    font-size:clamp(1rem,1.6vw,1.08rem);line-height:1.85;
+    max-width:54ch;margin-left:auto;margin-right:auto;
+  }
+
+  .actions{margin-top:42px;display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+  .btn{
+    font-family:var(--latin);font-weight:700;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;
+    text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+    padding:14px 28px;border-radius:11px;border:1px solid transparent;
+    transition:transform .25s,box-shadow .25s,background .25s,border-color .25s;
+  }
+  .btn-primary{color:#fff;background:var(--grad);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px -14px rgba(27,58,167,.6);}
+  .btn-secondary{color:var(--ink);background:var(--bg-soft);border-color:var(--line);}
+  .btn-secondary:hover{background:#e2ebfb;}
+
+  footer{padding:46px clamp(20px,6vw,90px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);}
+  footer img{height:26px;}
+  footer small{color:var(--ink-soft);font-family:var(--latin);font-size:.74rem;letter-spacing:.03em;}
+
+  @media(max-width:640px){
+    footer{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="index.html#top"><img src="../AtriaL_logo.png" alt="AtriaL"></a>
+    <div class="hdr-end">
+      <nav class="nav">
+        <a href="index.html#philosophy">Philosophy</a>
+        <a href="index.html#origin">The Name</a>
+        <a href="index.html#journey">Vision</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#members">Co-founders</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="lang-switch" aria-label="Language">
+        <a href="../coming-soon.html" hreflang="ja" id="lang-ja">日本語</a>
+        <span class="sep">/</span>
+        <a href="coming-soon.html" hreflang="en" class="active" aria-current="page" id="lang-en">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="bg">
+      <div class="blob b1"></div><div class="blob b2"></div>
+    </div>
+    <div class="inner">
+      <span class="tag"><span class="dot"></span>Coming Soon</span>
+      <div class="svc-no" id="svc-no">Service</div>
+      <h1 id="svc-title">
+        <span class="phr">This page is</span> <span class="phr"><span class="g">under preparation</span></span>
+      </h1>
+      <p class="lead" id="svc-desc">
+        The detail page for this service is currently being prepared. Content will be published at official launch. AtriaL is currently in the &ldquo;In Preparation&rdquo; phase.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="index.html#services">Back to Services</a>
+        <a class="btn btn-secondary" href="index.html#top">Back to Top</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <a class="brand" href="index.html#top"><img src="../AtriaL_logo.png" alt="AtriaL"></a>
+    <small>&copy; 2026 AtriaL (In Preparation) — All rights reserved.</small>
+  </footer>
+
+<script>
+  // Service titles mirror /en/index.html copy so we can label the page per ?svc=N
+  const SVC = {
+    '1': { no: '01', name: 'Career Platform' },
+    '2': { no: '02', name: 'AI-Powered Manualization of Tacit Field Knowledge' },
+    '3': { no: '03', name: 'More (in concept)' },
+    '4': { no: '04', name: 'Consulting' },
+  };
+
+  const params = new URLSearchParams(location.search);
+  const id = params.get('svc');
+  const svc = SVC[id];
+
+  if (svc) {
+    document.getElementById('svc-no').textContent = svc.no + ' / Service';
+    // The service name itself may be long (e.g. service 02) — leave
+    // it free to wrap at word boundaries. Only the gradient phrase
+    // gets phr wrapping so it stays atomic.
+    document.getElementById('svc-title').innerHTML =
+      '&ldquo;' + svc.name + '&rdquo; is <span class="phr"><span class="g">under preparation</span></span>';
+    document.title = svc.name + ' | Coming Soon | AtriaL';
+  }
+
+  // Preserve ?svc=N when toggling languages so the visitor lands on the
+  // matching service detail in the other language.
+  const langJa = document.getElementById('lang-ja');
+  if (langJa && location.search) {
+    langJa.href = '../coming-soon.html' + location.search;
+  }
+</script>
+</body>
+</html>

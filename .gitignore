@@ -1,0 +1,8 @@
+_dev/
+cv_*.docx
+resume_*.doc
+resume_*.docx
+*.doc
+*.docx
+.DS_Store
+node_modules/

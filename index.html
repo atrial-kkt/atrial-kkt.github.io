@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AtriaL｜設立準備中</title>
+<meta name="description" content="AtriaL（アトリアル）— AIが変える時代に、はたらくを選びなおす。ブルーカラーキャリアの入口をつくるプラットフォーム。設立準備中。" />
+<link rel="icon" type="image/png" href="AtriaL_logo.png" />
+<link rel="alternate" hreflang="ja" href="index.html" />
+<link rel="alternate" hreflang="en" href="en/index.html" />
+<link rel="alternate" hreflang="x-default" href="index.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#eef4fe;
+    --ink:#0e1726;
+    --ink-soft:#51607a;
+    --blue:#2563eb;
+    --blue-deep:#1b3aa7;
+    --blue-light:#8ec5ff;
+    --line:rgba(14,23,38,0.10);
+    --grad:linear-gradient(118deg,#1b3aa7 0%,#2f6bf0 48%,#8ec5ff 100%);
+    --latin:"Sora",sans-serif;
+    --jp:"Zen Kaku Gothic New",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--jp);background:var(--bg);color:var(--ink);
+    line-height:1.85;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  .latin{font-family:var(--latin);}
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px clamp(20px,5vw,64px);
+    background:rgba(255,255,255,0.72);backdrop-filter:saturate(140%) blur(12px);
+    border-bottom:1px solid transparent;transition:border-color .3s;
+  }
+  header.scrolled{border-bottom-color:var(--line);}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .brand img{height:30px;width:auto;}
+  .nav{display:flex;gap:clamp(12px,2.2vw,30px);}
+  .nav a{font-family:var(--jp);font-size:.82rem;font-weight:500;color:var(--ink-soft);text-decoration:none;letter-spacing:.03em;position:relative;padding-bottom:3px;}
+  .nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--grad);transition:width .35s ease;}
+  .nav a:hover{color:var(--ink);}
+  .nav a:hover::after{width:100%;}
+  @media(max-width:720px){.nav{display:none;}}
+
+  /* ---------- language switcher ---------- */
+  .hdr-end{display:flex;align-items:center;gap:clamp(14px,2.4vw,28px);}
+  .lang-switch{display:inline-flex;align-items:center;gap:6px;font-family:var(--latin);font-size:.78rem;font-weight:500;letter-spacing:.06em;}
+  .lang-switch a{color:var(--ink-soft);text-decoration:none;transition:color .25s;padding:3px 2px;}
+  .lang-switch a:hover{color:var(--blue);}
+  .lang-switch a.active{color:var(--ink);font-weight:700;}
+  .lang-switch .sep{color:var(--ink-soft);opacity:.4;font-weight:300;}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px clamp(20px,6vw,90px) 90px;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;}
+  .hero-bg .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;}
+  .hero-bg .b1{width:48vw;height:48vw;max-width:620px;max-height:620px;top:-12%;right:-8%;background:radial-gradient(circle,#bcd8ff,transparent 68%);}
+  .hero-bg .b2{width:42vw;height:42vw;max-width:520px;max-height:520px;bottom:-16%;left:-10%;background:radial-gradient(circle,#dbe8ff,transparent 70%);}
+  .hero-bg svg{position:absolute;inset:0;width:100%;height:100%;}
+  .trail{stroke-dasharray:8 14;animation:flow 18s linear infinite;}
+  @keyframes flow{to{stroke-dashoffset:-440;}}
+
+  .hero-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;}
+  .badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--blue);color:var(--blue-deep);font-family:var(--latin);font-size:.72rem;font-weight:600;letter-spacing:.16em;padding:7px 16px;border-radius:999px;text-transform:uppercase;background:rgba(37,99,235,.05);opacity:0;transform:translateY(12px);animation:rise .9s .05s cubic-bezier(.2,.7,.2,1) forwards;}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:pulse 2.2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+
+  .hero-logo{margin:34px 0 30px;opacity:0;transform:scale(.94) translateY(10px);animation:pop 1.1s .12s cubic-bezier(.2,.7,.2,1) forwards;}
+  .hero-logo img{height:clamp(120px,20vw,210px);width:auto;}
+  @keyframes pop{to{opacity:1;transform:none;}}
+
+  .hero h1{font-family:var(--jp);font-weight:900;line-height:1.42;letter-spacing:.01em;font-size:clamp(1.7rem,4.6vw,3.1rem);max-width:min(95vw,28ch);text-align:center;}
+  .hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero h1 .ln{display:block;opacity:0;transform:translateY(22px);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards;}
+  .hero h1 .l1{animation-delay:.32s;} .hero h1 .l2{animation-delay:.46s;}
+  .hero p.sub{margin-top:26px;max-width:40ch;font-size:clamp(1rem,1.7vw,1.15rem);color:var(--ink-soft);line-height:2.1;opacity:0;animation:fade 1s .7s forwards;}
+  .scroll-cue{margin-top:54px;font-family:var(--latin);font-size:.7rem;letter-spacing:.3em;color:var(--ink-soft);text-transform:uppercase;opacity:0;animation:fade 1s 1s forwards;}
+  .scroll-cue span{display:block;width:1px;height:36px;background:linear-gradient(var(--blue),transparent);margin:12px auto 0;}
+
+  @keyframes rise{to{opacity:1;transform:none;}}
+  @keyframes fade{to{opacity:1;}}
+
+  /* ---------- section base ---------- */
+  section{padding:clamp(72px,11vw,148px) clamp(20px,6vw,90px);position:relative;}
+  .sec-tag{font-family:var(--latin);font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:16px;display:inline-flex;align-items:center;gap:10px;}
+  .sec-tag::before{content:"";width:28px;height:2px;background:var(--grad);}
+  .sec-title{font-family:var(--jp);font-weight:900;font-size:clamp(1.7rem,4.2vw,2.7rem);line-height:1.5;letter-spacing:.02em;}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* ---------- Japanese line-break control ----------
+     Wrap a 文節 (phrase) in <span class="phr"> to keep it
+     unbreakable as a unit. Prevents lone-character orphans
+     like 「自由に選びなおせ／る」or「自分のも／のになる」.
+     inline-block makes the phrase an atomic layout unit,
+     and white-space:nowrap stops the CJK chars inside from
+     wrapping mid-phrase. */
+  .phr{display:inline-block;white-space:nowrap;}
+  .hero h1, .phil-head, .origin-foot .lead, .sec-title{
+    word-break:normal;
+    overflow-wrap:break-word;
+    line-break:strict;
+  }
+
+  /* ---------- philosophy ---------- */
+  .philosophy{background:var(--bg-soft);}
+  .phil-grid{display:grid;grid-template-columns:1fr;gap:30px;max-width:820px;margin-top:30px;}
+  .phil-head{font-family:var(--jp);font-weight:700;font-size:clamp(1.45rem,3.4vw,2.25rem);line-height:1.7;}
+  .phil-head .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .phil-body p{font-size:1.02rem;color:var(--ink-soft);margin-bottom:1.15em;max-width:60ch;}
+
+  /* ---------- name origin ---------- */
+  .origin .rows{max-width:880px;margin-top:30px;border-top:1px solid var(--line);}
+  .origin-row{display:grid;grid-template-columns:minmax(96px,1fr) 3.4fr;gap:clamp(16px,4vw,48px);align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line);}
+  .origin-key{font-family:var(--latin);font-weight:600;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .origin-name{font-family:var(--jp);font-weight:700;font-size:1.15rem;margin-bottom:6px;}
+  .origin-desc{color:var(--ink-soft);font-size:.97rem;max-width:54ch;}
+  .origin-desc .alt{color:var(--blue-deep);font-weight:500;}
+  .origin-foot{margin-top:36px;max-width:760px;font-size:1.06rem;line-height:2.05;}
+  .origin-foot .lead{font-family:var(--jp);font-weight:700;font-size:1.2rem;}
+  .origin-foot .lead .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .origin-foot .tail{color:var(--ink-soft);}
+
+  /* ---------- journey ---------- */
+  .journey{background:var(--ink);color:#fff;overflow:hidden;}
+  .journey .sec-tag{color:var(--blue-light);}
+  .journey .sec-title{color:#fff;}
+  .journey .intro{max-width:62ch;margin:22px 0 10px;color:rgba(255,255,255,.72);font-size:1.02rem;line-height:2;}
+  .journey .intro b{color:#fff;font-weight:700;}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:56px;position:relative;}
+  .steps::before{content:"";position:absolute;top:31px;left:7%;right:7%;height:2px;background:linear-gradient(90deg,var(--blue-light),rgba(142,197,255,.15));}
+  .step{position:relative;padding:0 14px;}
+  .step .num{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-family:var(--latin);font-weight:600;font-size:1.1rem;color:#fff;background:#0e1726;border:2px solid var(--blue-light);position:relative;z-index:1;margin-bottom:22px;}
+  .step:nth-child(1) .num{background:var(--grad);border-color:transparent;}
+  .step h4{font-family:var(--jp);font-weight:700;font-size:1.12rem;margin-bottom:4px;}
+  .step h4 small{display:block;font-family:var(--latin);font-weight:400;font-size:.72rem;letter-spacing:.12em;color:var(--blue-light);text-transform:uppercase;margin-bottom:8px;}
+  .step p{font-size:.86rem;color:rgba(255,255,255,.62);line-height:1.8;}
+  .journey .both{margin-top:50px;display:inline-flex;align-items:center;gap:14px;font-size:.92rem;color:rgba(255,255,255,.8);border:1px solid rgba(142,197,255,.35);border-radius:999px;padding:12px 22px;background:rgba(142,197,255,.06);}
+  .journey .both b{color:var(--blue-light);}
+  @media(max-width:780px){
+    .steps{grid-template-columns:1fr 1fr;gap:34px 18px;}
+    .steps::before{display:none;}
+  }
+  @media(max-width:460px){.steps{grid-template-columns:1fr;}}
+
+  /* ---------- services ---------- */
+  .svc-flag{display:inline-block;font-family:var(--latin);font-size:.72rem;letter-spacing:.16em;font-weight:600;color:var(--blue);border:1px solid rgba(37,99,235,.4);border-radius:999px;padding:5px 14px;margin:18px 0 36px;text-transform:uppercase;}
+  .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;}
+  .svc-card{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(26px,3.4vw,40px);min-height:280px;display:flex;flex-direction:column;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;overflow:hidden;text-decoration:none;color:inherit;}
+  .svc-card::after{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--grad);transition:width .4s ease;}
+  .svc-card:hover,.svc-card:focus-visible{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(27,58,167,.4);border-color:transparent;outline:none;}
+  .svc-card:hover::after,.svc-card:focus-visible::after{width:100%;}
+  .svc-no{font-family:var(--latin);font-weight:600;font-size:.95rem;color:var(--blue);margin-bottom:20px;}
+  .svc-name{font-family:var(--jp);font-weight:700;font-size:1.25rem;line-height:1.55;margin-bottom:14px;}
+  .svc-desc{font-size:.92rem;color:var(--ink-soft);line-height:1.95;flex:1;}
+  .svc-more{margin-top:20px;font-family:var(--latin);font-size:.76rem;letter-spacing:.06em;color:var(--blue);display:inline-flex;align-items:center;gap:7px;}
+  .svc-more::after{content:"→";transition:transform .3s;}
+  .svc-card:hover .svc-more::after,.svc-card:focus-visible .svc-more::after{transform:translateX(5px);}
+  .svc-card.future{background:var(--bg-soft);}
+  .svc-card.future .svc-name{color:var(--ink-soft);}
+
+  /* ---------- members ---------- */
+  .members{background:var(--bg-soft);}
+  .mem-sub{color:var(--ink-soft);font-size:.97rem;margin:16px 0 46px;}
+  .mem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(24px,3vw,40px);}
+  .mem-card{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;}
+  .mem-card:hover{transform:translateY(-5px);box-shadow:0 22px 46px -26px rgba(27,58,167,.35);}
+  .mem-photo{aspect-ratio:1/1;width:100%;background:var(--grad);position:relative;overflow:hidden;}
+  .mem-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .mem-body{padding:24px 24px 28px;}
+  .mem-name{font-family:var(--jp);font-weight:700;font-size:1.32rem;letter-spacing:.04em;}
+  .mem-name .en{display:block;font-family:var(--latin);font-weight:400;font-size:.84rem;color:var(--ink-soft);letter-spacing:.04em;margin-top:3px;}
+  .mem-title{margin:14px 0 14px;font-size:.86rem;font-weight:500;color:var(--blue-deep);background:rgba(37,99,235,.07);display:inline-block;padding:4px 12px;border-radius:7px;}
+  .mem-bio{font-size:.88rem;color:var(--ink-soft);line-height:1.9;}
+  .mem-edu{margin-top:14px;font-family:var(--latin);font-size:.74rem;letter-spacing:.02em;color:var(--ink-soft);padding-top:12px;border-top:1px solid var(--line);}
+
+  /* ---------- contact ---------- */
+  .contact{text-align:center;}
+  .contact .sec-tag{justify-content:center;}
+  .contact-form{max-width:560px;margin:38px auto 0;text-align:left;}
+  .field{margin-bottom:20px;}
+  .field label{display:block;font-size:.82rem;font-weight:500;color:var(--ink);margin-bottom:8px;}
+  .field input,.field textarea{width:100%;font-family:var(--jp);font-size:.95rem;color:var(--ink);background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;padding:14px 16px;transition:border-color .3s,box-shadow .3s;}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.12);}
+  .field textarea{resize:vertical;min-height:130px;}
+  .submit{font-family:var(--jp);font-weight:700;font-size:.98rem;color:#fff;background:var(--grad);border:none;border-radius:11px;padding:15px 38px;cursor:pointer;transition:transform .25s,box-shadow .25s;letter-spacing:.04em;}
+  .submit:hover{transform:translateY(-2px);box-shadow:0 16px 34px -14px rgba(27,58,167,.6);}
+  .submit:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none;}
+  .form-note{margin-top:14px;font-size:.78rem;color:var(--ink-soft);}
+  .form-ok{display:none;margin-top:18px;font-size:.92rem;color:var(--blue-deep);font-weight:500;}
+
+  /* ---------- footer ---------- */
+  footer{padding:46px clamp(20px,6vw,90px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);}
+  footer img{height:26px;}
+  footer small{color:var(--ink-soft);font-family:var(--latin);font-size:.74rem;letter-spacing:.03em;}
+
+  /* ---------- responsive tuning ---------- */
+  @media(max-width:640px){
+    .origin-row{grid-template-columns:1fr;gap:6px;}
+    .origin-key{font-size:2.4rem;}
+    footer{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+  <header id="hdr">
+    <a class="brand" href="#top"><img src="AtriaL_logo.png" alt="AtriaL"></a>
+    <div class="hdr-end">
+      <nav class="nav">
+        <a href="#philosophy">理念</a>
+        <a href="#origin">名前の由来</a>
+        <a href="#journey">構想</a>
+        <a href="#services">サービス</a>
+        <a href="#members">メンバー</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+      <div class="lang-switch" aria-label="言語切替">
+        <a href="index.html" hreflang="ja" class="active" aria-current="page">日本語</a>
+        <span class="sep">/</span>
+        <a href="en/index.html" hreflang="en">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <path class="trail" d="M-50 640 C 320 520 520 760 760 600 S 1180 420 1500 540" stroke="#9cc4ff" stroke-width="2" opacity="0.5"/>
+        <path class="trail" style="animation-delay:-6s" d="M-50 720 C 360 600 560 840 800 680 S 1220 500 1500 620" stroke="#c7dcff" stroke-width="2" opacity="0.35"/>
+      </svg>
+    </div>
+    <div class="hero-inner">
+      <span class="badge"><span class="dot"></span>設立準備中 / In Preparation</span>
+      <div class="hero-logo"><img src="AtriaL_logo.png" alt="AtriaL"></div>
+      <h1>
+        <span class="ln l1"><span class="phr">働き方は、もっと</span><span class="phr"><span class="g">自由に選びなおせる</span></span></span>
+        <span class="ln l2"><span class="phr">AIが変える時代の、</span><span class="phr">その入口に</span></span>
+      </h1>
+      <p class="sub">決められたレールの上ではなく、本当にワクワクすることを選んで生きていく。AtriaL は、その最初の一歩をつくります</p>
+      <div class="scroll-cue">Scroll<span></span></div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="philosophy" id="philosophy">
+    <span class="sec-tag reveal">Philosophy</span>
+    <h2 class="sec-title reveal">理念</h2>
+    <div class="phil-grid">
+      <p class="phil-head reveal">
+        <span class="phr">AIが、</span><span class="phr">仕事の前提を変えていく</span><br>
+        <span class="phr">だからこそ、</span><span class="phr">キャリアは、</span><span class="phr"><span class="g">自分のものになる</span></span>
+      </p>
+      <div class="phil-body reveal">
+        <p>これまでのキャリアは、学歴や最初の就職で、その後の多くが決まってしまうものでした。けれど、AIが多くの仕事を変えていく時代には、その前提そのものが揺らいでいきます。</p>
+        <p>それは不安ではなく、チャンス。決められた道を一度降りて、本当にワクワクすることを選びなおせる——私たちは、そんな時代の入口に立っています。</p>
+        <p>AtriaL は、その「選びなおし」を支える場をつくります。ホワイトカラー／ブルーカラー、職種や肩書きの境界を越えて、誰もが新しい働き方に挑み、自分に合った道を見つけられるように。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAME ORIGIN -->
+  <section class="origin" id="origin">
+    <span class="sec-tag reveal">The Name</span>
+    <h2 class="sec-title reveal"><span class="phr">「AtriaL」という</span><span class="phr">名前に込めた想い</span></h2>
+    <div class="rows reveal">
+      <div class="origin-row">
+        <div class="origin-key">A</div>
+        <div>
+          <div class="origin-name">Atelier ／ アトリエ</div>
+          <p class="origin-desc">異なる背景を持つ人が集い、手を動かしながら何かを生み出す工房。肩書きを脇に置いて混ざりあえる場所。</p>
+        </div>
+      </div>
+      <div class="origin-row">
+        <div class="origin-key">tri</div>
+        <div>
+          <div class="origin-name">Trial ／ トライアル</div>
+          <p class="origin-desc">ワクワクすることに、まず挑んでみる。失敗も含めて「試せる」ことそのものに価値がある。</p>
+        </div>
+      </div>
+      <div class="origin-row">
+        <div class="origin-key">L</div>
+        <div>
+          <div class="origin-name">Learning ／ Liberty</div>
+          <p class="origin-desc">学びなおし（Learning）と、働き方を自分で選ぶ自由（Liberty）。<span class="alt">＋ Labor（働くことへの敬意）／ Leap（越境）</span>の意も重ねて。</p>
+        </div>
+      </div>
+    </div>
+    <p class="origin-foot reveal">
+      <span class="lead"><span class="phr">綴れば、</span><span class="phr"><span class="g">Atrial＝心房</span></span><span class="phr">。受け入れ、</span><span class="phr">送り出し、</span><span class="phr">絶えず巡りつづける器官</span></span><br>
+      <span class="tail">肩書きや前例に縛られず、人とキャリアが動きつづける——そんな社会を映す名前として</span>
+    </p>
+  </section>
+
+  <!-- JOURNEY / VISION -->
+  <section class="journey" id="journey">
+    <span class="sec-tag reveal">The Journey</span>
+    <h2 class="sec-title reveal">私たちの構想</h2>
+    <p class="intro reveal">大きなキャリアチェンジには、不安が付きもの。例えば、ホワイトカラーの人にとって、大学生にとって、ブルーカラーの仕事は、興味があっても「最初の一歩」が重い。情報がない、いきなりは怖い、人間関係が不安、続けられるか不安——。AtriaL は、<b>「知る → 試す → 描く → 続ける → 就く」</b>それぞれのジャーニーで直面する課題を、ひとつずつ解決します。</p>
+    <div class="steps reveal">
+      <div class="step"><div class="num">01</div><h4><small>Discover</small>知る</h4><p>身近でなかった仕事の世界を開き、興味を持つきっかけをつくる。</p></div>
+      <div class="step"><div class="num">02</div><h4><small>Try</small>試す</h4><p>本気度の要らない気軽な体験を通じて、その興味が"本物"かを確かめられる。</p></div>
+      <div class="step"><div class="num">03</div><h4><small>Envision</small>描く</h4><p>将来像や出口イメージを相談でき、安心してキャリアを選べる。</p></div>
+      <div class="step"><div class="num">04</div><h4><small>Sustain</small>続ける</h4><p>現場で続ける上での人間関係、師弟関係のストレスを、AIが支える。</p></div>
+      <div class="step"><div class="num">05</div><h4><small>Work</small>就く</h4><p>マッチングで、自分に合う仕事に出会える。</p></div>
+    </div>
+    <div class="both reveal"><span><b>本格的にキャリアチェンジをする人</b>も、<b>副業感覚で関わってみたい人</b>も、同じ入口から</span></div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <span class="sec-tag reveal">What We're Building</span>
+    <h2 class="sec-title reveal">サービス</h2>
+    <span class="svc-flag reveal">構想段階 / 仮</span>
+    <div class="svc-grid reveal">
+      <a class="svc-card" data-svc="1" href="coming-soon.html?svc=1">
+        <div class="svc-no">01</div>
+        <h3 class="svc-name">キャリア・プラットフォーム</h3>
+        <p class="svc-desc">「ブルーカラーで働く」という選択肢を、誰もが選べるものに。新卒も、転職も、副業も——それぞれのジャーニーにおける課題を解決する、課題解決型のキャリアプラットフォーム。</p>
+        <span class="svc-more">詳細を見る</span>
+      </a>
+      <a class="svc-card" data-svc="2" href="coming-soon.html?svc=2">
+        <div class="svc-no">02</div>
+        <h3 class="svc-name">AIによる現場の暗黙知のマニュアル化</h3>
+        <p class="svc-desc">熟練の技は「見て盗む」もの。その暗黙知が、人間関係の上下を際立たせ、学ぶ人には心理的ハードルに、企業には事業承継や人手不足の壁になる。現場の暗黙知をAIで構造化し、担い手と企業、双方の課題を解く。</p>
+        <span class="svc-more">詳細を見る</span>
+      </a>
+      <a class="svc-card future" data-svc="3" href="coming-soon.html?svc=3">
+        <div class="svc-no">03</div>
+        <h3 class="svc-name">その他（構想中）</h3>
+        <p class="svc-desc">プラットフォームの先に広がる構想を準備中。固まり次第アップデートします。</p>
+        <span class="svc-more">詳細を見る</span>
+      </a>
+      <a class="svc-card" data-svc="4" href="coming-soon.html?svc=4">
+        <div class="svc-no">04</div>
+        <h3 class="svc-name">コンサルティング事業</h3>
+        <p class="svc-desc">戦略コンサルティングファーム出身のメンバーが、企業の経営課題に伴走。事業戦略の立案から実行まで、ブティック型のコンサルティングとして課題解決を支援します。</p>
+        <span class="svc-more">詳細を見る</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- MEMBERS -->
+  <section class="members" id="members">
+    <span class="sec-tag reveal">Co-founders</span>
+    <h2 class="sec-title reveal">共同創業メンバー</h2>
+    <p class="mem-sub reveal">University of Oxford MBA 出身の3名で立ち上げ。</p>
+    <div class="mem-grid">
+
+      <div class="mem-card reveal">
+        <div class="mem-photo"><img src="kazuo_image.jpg" alt="舟山 和男"></div>
+        <div class="mem-body">
+          <div class="mem-name">舟山 和男<span class="en">Kazuo Funayama</span></div>
+          <div class="mem-title">元 McKinsey &amp; Company｜Engagement Manager</div>
+          <p class="mem-bio">財務省・Googleを経て、McKinseyで幅広い業界の経営戦略支援に従事。公共と民間の両側から事業を見てきた戦略家。</p>
+          <div class="mem-edu">Oxford MBA ／ LSE MSc Economics ／ 東京大学（公共政策学修士(専門職)・工学士）</div>
+        </div>
+      </div>
+
+      <div class="mem-card reveal">
+        <div class="mem-photo"><img src="kazuki_image.png" alt="西垣 和紀"></div>
+        <div class="mem-body">
+          <div class="mem-name">西垣 和紀<span class="en">Kazuki Nishigaki</span></div>
+          <div class="mem-title">元 KPMG Consulting｜Senior Manager</div>
+          <p class="mem-bio">McKinsey、ウェアラブルテック・スタートアップ McLEAR（戦略責任者）などを通じて、新規事業づくりに携わる。</p>
+          <div class="mem-edu">Oxford MBA ／ UC San Diego（理学士）</div>
+        </div>
+      </div>
+
+      <div class="mem-card reveal">
+        <div class="mem-photo"><img src="tetsuro_image.jpg" alt="小野 哲郎"></div>
+        <div class="mem-body">
+          <div class="mem-name">小野 哲郎<span class="en">Tetsuro Ono</span></div>
+          <div class="mem-title">元 Boston Consulting Group｜Project Leader</div>
+          <p class="mem-bio">日本生命の東京本社・ロンドン拠点にて、海外戦略・M&amp;A・資産運用・財務企画を担当。BCGでは銀行・証券など金融業界をはじめ、他業界の経営戦略支援に従事。</p>
+          <div class="mem-edu">Oxford MBA ／ 東京大学（法学士）</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <span class="sec-tag reveal">Contact</span>
+    <h2 class="sec-title reveal">お問い合わせ</h2>
+    <form class="contact-form reveal" id="contact-form" novalidate>
+      <div class="field"><label for="cf-name">お名前</label><input id="cf-name" name="name" type="text" placeholder="山田 太郎" autocomplete="name"></div>
+      <div class="field"><label for="cf-mail">メールアドレス</label><input id="cf-mail" name="email" type="email" placeholder="you@example.com" autocomplete="email"></div>
+      <div class="field"><label for="cf-msg">ご用件</label><textarea id="cf-msg" name="message" placeholder="お問い合わせ内容をご記入ください"></textarea></div>
+      <button class="submit" id="cf-send" type="submit">送信する</button>
+      <p class="form-note">※ フォームは準備中です。送信機能・問い合わせ先は正式公開時に有効化します。</p>
+      <p class="form-ok" id="cf-ok">送信ありがとうございます（※ 現在は準備中のため、内容は送信されません）。</p>
+    </form>
+  </section>
+
+  <footer>
+    <a class="brand" href="#top"><img src="AtriaL_logo.png" alt="AtriaL"></a>
+    <small>© 2026 AtriaL（設立準備中）— All rights reserved.</small>
+  </footer>
+
+<script>
+  // header shadow on scroll
+  const hdr = document.getElementById('hdr');
+  addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 20));
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), (i % 4) * 70);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // service cards: click and dblclick both navigate to the detail page.
+  // The cards are already <a href="coming-soon.html?svc=N">, so single click
+  // works natively. We add a dblclick handler that performs the same nav
+  // (some browsers suppress the synthetic click on a fast double-click).
+  document.querySelectorAll('.svc-card').forEach(card => {
+    card.addEventListener('dblclick', (e) => {
+      e.preventDefault();
+      const href = card.getAttribute('href');
+      if (href) location.href = href;
+    });
+  });
+
+  // ---------- contact form ----------
+  // Send pipeline isolated so we can swap in a real transport later
+  // (mailto:, Formspree, Netlify Forms, custom API, ...) without touching
+  // the form-handling glue around it.
+  async function sendContactForm(payload) {
+    // TODO: replace this stub with the real transport once the
+    // contact destination is decided.
+    //
+    // payload shape: { name: string, email: string, message: string }
+    //
+    // Returning { status: 'pending' } keeps the UI in its
+    // "準備中" state — no network call is made.
+    return { status: 'pending', payload };
+  }
+
+  const form = document.getElementById('contact-form');
+  const sendBtn = document.getElementById('cf-send');
+  const okMsg = document.getElementById('cf-ok');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    sendBtn.disabled = true;
+    const payload = {
+      name: document.getElementById('cf-name').value.trim(),
+      email: document.getElementById('cf-mail').value.trim(),
+      message: document.getElementById('cf-msg').value.trim(),
+    };
+    try {
+      await sendContactForm(payload);
+    } catch (err) {
+      // Stub never throws, but real implementations might.
+      console.error(err);
+    } finally {
+      okMsg.style.display = 'block';
+      sendBtn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
