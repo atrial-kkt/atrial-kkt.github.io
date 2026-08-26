@@ -83,7 +83,7 @@
   .hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
   .hero h1 .ln{display:block;opacity:0;transform:translateY(22px);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards;margin-bottom:.15em;}
   .hero h1 .l1{animation-delay:.32s;} .hero h1 .l2{animation-delay:.46s;}
-  .hero p.sub{margin-top:26px;max-width:48ch;font-size:clamp(1rem,1.6vw,1.12rem);color:var(--ink-soft);line-height:1.85;opacity:0;animation:fade 1s .7s forwards;}
+  .hero p.sub{margin-top:26px;max-width:60ch;font-size:clamp(1rem,1.6vw,1.12rem);color:var(--ink-soft);line-height:1.85;opacity:0;animation:fade 1s .7s forwards;}
   .scroll-cue{margin-top:54px;font-family:var(--latin);font-size:.7rem;letter-spacing:.3em;color:var(--ink-soft);text-transform:uppercase;opacity:0;animation:fade 1s 1s forwards;}
   .scroll-cue span{display:block;width:1px;height:36px;background:linear-gradient(var(--blue),transparent);margin:12px auto 0;}
 
@@ -103,16 +103,20 @@
      to make it atomic. For English the whitespace between adjacent
      .phr spans renders as a normal word space. */
   .phr{display:inline-block;white-space:nowrap;}
+  /* One sentence per line where the width allows: the span is an
+     atomic box, so a sentence that does not fit moves down whole.
+     Unlike .phr it may still wrap inside itself on narrow screens. */
+  .s{display:inline-block;}
   .hero h1, .phil-head, .origin-foot .lead, .sec-title{
     overflow-wrap:break-word;
   }
 
   /* ---------- philosophy ---------- */
   .philosophy{background:var(--bg-soft);}
-  .phil-grid{display:grid;grid-template-columns:1fr;gap:30px;max-width:820px;margin-top:30px;}
+  .phil-grid{display:grid;grid-template-columns:1fr;gap:30px;max-width:960px;margin-top:30px;}
   .phil-head{font-family:var(--latin);font-weight:600;font-size:clamp(1.45rem,3.4vw,2.2rem);line-height:1.5;letter-spacing:-.005em;}
   .phil-head .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .phil-body p{font-size:1.02rem;color:var(--ink-soft);margin-bottom:1.15em;max-width:62ch;line-height:1.8;}
+  .phil-body p{font-size:1.02rem;color:var(--ink-soft);margin-bottom:1.15em;max-width:74ch;line-height:1.8;}
 
   /* ---------- name origin ---------- */
   .origin .rows{max-width:920px;margin-top:30px;border-top:1px solid var(--line);}
@@ -130,7 +134,7 @@
   .journey{background:var(--ink);color:#fff;overflow:hidden;}
   .journey .sec-tag{color:var(--blue-light);}
   .journey .sec-title{color:#fff;}
-  .journey .intro{max-width:68ch;margin:22px 0 10px;color:rgba(255,255,255,.72);font-size:1.02rem;line-height:1.85;}
+  .journey .intro{max-width:76ch;margin:22px 0 10px;color:rgba(255,255,255,.72);font-size:1.02rem;line-height:1.85;}
   .journey .intro b{color:#fff;font-weight:700;}
   .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:56px;position:relative;}
   .steps::before{content:"";position:absolute;top:31px;left:7%;right:7%;height:2px;background:linear-gradient(90deg,var(--blue-light),rgba(142,197,255,.15));}
@@ -156,7 +160,7 @@
   .more a:hover::after{transform:translateX(5px);}
 
   /* ---------- tsugi ---------- */
-  .tsugi-lead{max-width:62ch;margin-top:22px;font-size:1.02rem;color:var(--ink-soft);line-height:1.95;}
+  .tsugi-lead{max-width:74ch;margin-top:22px;font-size:1.02rem;color:var(--ink-soft);line-height:1.95;}
   .tsugi-lead b{color:var(--ink);font-weight:700;}
   .tsugi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:22px;margin-top:46px;}
   .tsugi-item{background:var(--bg-soft);border:1px solid var(--line);border-radius:18px;padding:clamp(24px,3vw,34px);}
@@ -164,10 +168,10 @@
   .tsugi-item p{font-size:.92rem;color:var(--ink-soft);line-height:1.85;}
   .tsugi-shot{margin-bottom:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);}
   .tsugi-shot img{width:100%;height:auto;display:block;}
-  .tsugi-foot{max-width:62ch;margin-top:42px;font-size:1.02rem;color:var(--ink-soft);line-height:1.95;}
+  .tsugi-foot{max-width:74ch;margin-top:42px;font-size:1.02rem;color:var(--ink-soft);line-height:1.95;}
 
   /* ---------- members ---------- */
-  .mem-note{margin-top:34px;max-width:62ch;color:var(--ink-soft);font-size:.94rem;line-height:1.85;}
+  .mem-note{margin-top:34px;max-width:74ch;color:var(--ink-soft);font-size:.94rem;line-height:1.85;}
   .members{background:var(--bg-soft);}
   .mem-sub{color:var(--ink-soft);font-size:.97rem;margin:16px 0 46px;}
   .mem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(24px,3vw,40px);}
@@ -248,7 +252,7 @@
         <span class="ln l1"><span class="phr">Expertise lives in people.</span></span>
         <span class="ln l2"><span class="phr"><span class="g">We make it learnable.</span></span></span>
       </h1>
-      <p class="sub">Your best people can&rsquo;t always explain what they do. AtriaL builds <b>Tsugi</b> &mdash; AI that turns instinct into instruction.</p>
+      <p class="sub"><span class="s">Your best people can&rsquo;t always explain what they do.</span> <span class="s">AtriaL builds <b>Tsugi</b> &mdash; AI that turns instinct into instruction.</span></p>
       <div class="scroll-cue">Scroll<span></span></div>
     </div>
   </section>
@@ -258,10 +262,10 @@
     <span class="sec-tag reveal">Mission</span>
     <h2 class="sec-title reveal">Mission</h2>
     <div class="phil-grid">
-    <p class="mission reveal">As work disappears, helping people coexist with AI at every stage of change, we will create the place where they can discover their own <i>ikigai</i> and redefine what it means to live a fulfilling, purposeful life.</p>
+    <p class="mission reveal"><span class="s">As work disappears,</span> <span class="s">helping people coexist with AI at every stage of change,</span> <span class="s">we will create the place where they can discover their own <i>ikigai</i> and redefine what it means to live a fulfilling, purposeful life.</span></p>
     <div class="phil-body reveal">
-    <p>Work is slipping out of human hands. That can sound frightening. We don&rsquo;t see it that way.</p>
-    <p>What do we work for? When do we feel most alive? Soon everyone will get to ask the questions there was never room for. AtriaL is building the doorway &mdash; supporting people at every stage of the change, so they can stand alongside AI rather than apart from it.</p>
+    <p><span class="s">Work is slipping out of human hands.</span> <span class="s">That can sound frightening.</span> <span class="s">We don&rsquo;t see it that way.</span></p>
+    <p><span class="s">What do we work for?</span> <span class="s">When do we feel most alive?</span> <span class="s">Soon everyone will get to ask the questions there was never room for.</span> <span class="s">AtriaL is building the doorway &mdash; supporting people at every stage of the change, so they can stand alongside AI rather than apart from it.</span></p>
     <p class="more"><a href="philosophy.html">Read our philosophy</a></p>
     </div>
     </div>
@@ -272,7 +276,7 @@
     <span class="sec-tag reveal">Where We Start</span>
     <h2 class="sec-title reveal">Starting where the work is</h2>
     <p class="intro reveal">As AI changes what work means, AtriaL starts at the worksite.</p>
-    <p class="intro reveal">There&rsquo;s no time to teach. Every question stops the work. Skills end without ever being passed on. People are struggling with this today, and it won&rsquo;t wait. That&rsquo;s why we started here.</p>
+    <p class="intro reveal"><span class="s">There&rsquo;s no time to teach.</span> <span class="s">Every question stops the work.</span> <span class="s">Skills end without ever being passed on.</span> <span class="s">People are struggling with this today, and it won&rsquo;t wait.</span> <span class="s">That&rsquo;s why we started here.</span></p>
     <p class="intro reveal">Where people work, and what makes a life worth living &mdash; we&rsquo;ll come to those too.</p>
   </section>
 
@@ -280,8 +284,8 @@
   <section class="tsugi" id="tsugi">
     <span class="sec-tag reveal">Tsugi | 継</span>
     <h2 class="sec-title reveal">Teach what can&rsquo;t be explained</h2>
-    <p class="tsugi-lead reveal">It&rsquo;s not that no one wants to teach. The hands know things the words don&rsquo;t reach.</p>
-    <p class="tsugi-lead reveal">Tsugi gets AI to ask why you do it that way. <b>Film the work, and a manual with photos comes back.</b></p>
+    <p class="tsugi-lead reveal"><span class="s">It&rsquo;s not that no one wants to teach.</span> <span class="s">The hands know things the words don&rsquo;t reach.</span></p>
+    <p class="tsugi-lead reveal"><span class="s">Tsugi gets AI to ask why you do it that way.</span> <span class="s"><b>Film the work, and a manual with photos comes back.</b></span></p>
 
   <!-- Screenshots (entry / the AI's questions / finished manual / chat + languages)
        go here once supplied. Drop
@@ -308,7 +312,7 @@
     </div>
     </div>
 
-    <p class="tsugi-foot reveal">What&rsquo;s captured here outlasts the people who taught it. When robots and AI start working on site, this is what they&rsquo;ll be taught from.</p>
+    <p class="tsugi-foot reveal"><span class="s">What&rsquo;s captured here outlasts the people who taught it.</span> <span class="s">When robots and AI start working on site, this is what they&rsquo;ll be taught from.</span></p>
     <p class="more reveal"><a href="#contact">To talk about bringing Tsugi in, get in touch</a></p>
   </section>
 
