@@ -171,16 +171,19 @@
   .members{background:var(--bg-soft);}
   .mem-sub{color:var(--ink-soft);font-size:.97rem;margin:16px 0 46px;}
   .mem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(24px,3vw,40px);}
-  .mem-card{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;}
+  .mem-card{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;}
   .mem-card:hover{transform:translateY(-5px);box-shadow:0 22px 46px -26px rgba(27,58,167,.35);}
   .mem-photo{aspect-ratio:1/1;width:100%;background:var(--grad);position:relative;overflow:hidden;}
   .mem-photo img{width:100%;height:100%;object-fit:cover;display:block;}
-  .mem-body{padding:24px 24px 28px;}
+  .mem-body{padding:24px 24px 28px;display:flex;flex-direction:column;flex:1;}
   .mem-name{font-family:var(--latin);font-weight:700;font-size:1.22rem;letter-spacing:.01em;line-height:1.3;}
   .mem-name .jp-sub{display:block;font-family:var(--jp);font-weight:400;font-size:.84rem;color:var(--ink-soft);letter-spacing:.04em;margin-top:4px;}
-  .mem-title{margin:14px 0 14px;font-size:.86rem;font-weight:500;color:var(--blue-deep);background:rgba(37,99,235,.07);display:inline-block;padding:4px 12px;border-radius:7px;line-height:1.4;}
-  .mem-bio{font-size:.88rem;color:var(--ink-soft);line-height:1.75;}
-  .mem-edu{margin-top:14px;font-family:var(--latin);font-size:.74rem;letter-spacing:.02em;color:var(--ink-soft);padding-top:12px;border-top:1px solid var(--line);line-height:1.6;}
+  /* reserve two lines for the role badge so the copy below it starts at the
+     same height in every card, whether the badge wraps or not */
+  .mem-title-row{margin:14px 0 14px;font-size:.86rem;line-height:1.5;min-height:calc(2 * 1.5em + 8px);display:flex;align-items:flex-start;}
+  .mem-title{margin:0;font-size:.86rem;font-weight:500;color:var(--blue-deep);background:rgba(37,99,235,.07);display:inline-block;padding:4px 12px;border-radius:7px;line-height:1.4;}
+  .mem-bio{font-size:.88rem;color:var(--ink-soft);line-height:1.75;margin-bottom:18px;}
+  .mem-edu{margin-top:auto;font-family:var(--latin);font-size:.74rem;letter-spacing:.02em;color:var(--ink-soft);padding-top:12px;border-top:1px solid var(--line);line-height:1.7;min-height:calc(2 * 1.7em + 12px);}
 
   /* ---------- contact ---------- */
   .contact{text-align:center;}
@@ -320,8 +323,8 @@
         <div class="mem-photo"><img src="../kazuo_image.jpg" alt="Kazuo Funayama"></div>
         <div class="mem-body">
           <div class="mem-name">Kazuo Funayama<span class="jp-sub">舟山 和男</span></div>
-          <div class="mem-title">Formerly McKinsey &amp; Company | Engagement Manager</div>
-          <p class="mem-bio">After the Ministry of Finance and Google, drove management strategy across a wide range of industries at McKinsey. A strategist who has seen business from both the public and private sides.</p>
+          <div class="mem-title-row"><span class="mem-title">Formerly McKinsey &amp; Company | Engagement Manager</span></div>
+          <p class="mem-bio">A strategist with a foot in both worlds, public and private. After the Ministry of Finance and Google, led strategy work at McKinsey.</p>
           <div class="mem-edu">Oxford MBA / LSE MSc Economics / University of Tokyo (Master of Public Policy, B.Eng.)</div>
         </div>
       </div>
@@ -330,8 +333,8 @@
         <div class="mem-photo"><img src="../kazuki_image.png" alt="Kazuki Nishigaki"></div>
         <div class="mem-body">
           <div class="mem-name">Kazuki Nishigaki<span class="jp-sub">西垣 和紀</span></div>
-          <div class="mem-title">Formerly KPMG Consulting | Senior Manager</div>
-          <p class="mem-bio">Through McKinsey and the wearable-tech startup McLEAR (Head of Strategy), among others, has built new businesses.</p>
+          <div class="mem-title-row"><span class="mem-title">Formerly KPMG Consulting | Senior Manager</span></div>
+          <p class="mem-bio">A builder of new businesses. From McKinsey to the wearable-tech startup McLEAR, as Head of Strategy.</p>
           <div class="mem-edu">Oxford MBA / UC San Diego (B.S.)</div>
         </div>
       </div>
@@ -340,8 +343,8 @@
         <div class="mem-photo"><img src="../tetsuro_image.jpg" alt="Tetsuro Ono"></div>
         <div class="mem-body">
           <div class="mem-name">Tetsuro Ono<span class="jp-sub">小野 哲郎</span></div>
-          <div class="mem-title">Formerly Boston Consulting Group | Project Leader</div>
-          <p class="mem-bio">Handled overseas strategy, M&amp;A, and asset management &amp; financial planning at Nippon Life's Tokyo headquarters and London office. At BCG, drove management strategy across the financial industry — banking, securities and beyond — and other sectors.</p>
+          <div class="mem-title-row"><span class="mem-title">Formerly Boston Consulting Group | Project Leader</span></div>
+          <p class="mem-bio">A finance professional shaped in Tokyo and London. Strategy, M&amp;A and financial planning at Nippon Life, then financial-sector work at BCG.</p>
           <div class="mem-edu">Oxford MBA / University of Tokyo (LL.B.)</div>
         </div>
       </div>
