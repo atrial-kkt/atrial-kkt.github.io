@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AtriaL｜設立準備中</title>
-<meta name="description" content="AtriaL（アトリアル）— AIが変える時代に、はたらくを選びなおす。ブルーカラーキャリアの入口をつくるプラットフォーム。設立準備中。" />
+<title>AtriaL｜言葉にならない技を、誰もが学べる形に</title>
+<meta name="description" content="AtriaL（アトリアル）— 現場の暗黙知をAIが引き出し、誰でも学べる形に変える「Tsugi」を開発しています。設立準備中。" />
 <link rel="icon" type="image/png" href="AtriaL_logo.png" />
 <link rel="alternate" hreflang="ja" href="index.html" />
 <link rel="alternate" hreflang="en" href="en/index.html" />
@@ -79,11 +79,11 @@
   .hero-logo img{height:clamp(120px,20vw,210px);width:auto;}
   @keyframes pop{to{opacity:1;transform:none;}}
 
-  .hero h1{font-family:var(--jp);font-weight:900;line-height:1.42;letter-spacing:.01em;font-size:clamp(1.7rem,4.6vw,3.1rem);max-width:min(95vw,28ch);text-align:center;}
+  .hero h1{font-family:var(--jp);font-weight:900;line-height:1.42;letter-spacing:.01em;font-size:clamp(1.7rem,4.6vw,3.1rem);max-width:min(95vw,900px);text-align:center;}
   .hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
   .hero h1 .ln{display:block;opacity:0;transform:translateY(22px);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards;}
   .hero h1 .l1{animation-delay:.32s;} .hero h1 .l2{animation-delay:.46s;}
-  .hero p.sub{margin-top:26px;max-width:40ch;font-size:clamp(1rem,1.7vw,1.15rem);color:var(--ink-soft);line-height:2.1;opacity:0;animation:fade 1s .7s forwards;}
+  .hero p.sub{margin-top:26px;max-width:min(92vw,940px);font-size:clamp(1rem,1.7vw,1.15rem);color:var(--ink-soft);line-height:2.1;opacity:0;animation:fade 1s .7s forwards;}
   .scroll-cue{margin-top:54px;font-family:var(--latin);font-size:.7rem;letter-spacing:.3em;color:var(--ink-soft);text-transform:uppercase;opacity:0;animation:fade 1s 1s forwards;}
   .scroll-cue span{display:block;width:1px;height:36px;background:linear-gradient(var(--blue),transparent);margin:12px auto 0;}
 
@@ -106,6 +106,10 @@
      and white-space:nowrap stops the CJK chars inside from
      wrapping mid-phrase. */
   .phr{display:inline-block;white-space:nowrap;}
+  /* One sentence per line where the width allows: the span is an
+     atomic box, so a sentence that does not fit moves down whole.
+     Unlike .phr it may still wrap inside itself on narrow screens. */
+  .s{display:inline-block;}
   .hero h1, .phil-head, .origin-foot .lead, .sec-title{
     word-break:normal;
     overflow-wrap:break-word;
@@ -114,17 +118,17 @@
 
   /* ---------- philosophy ---------- */
   .philosophy{background:var(--bg-soft);}
-  .phil-grid{display:grid;grid-template-columns:1fr;gap:30px;max-width:820px;margin-top:30px;}
+  .phil-grid{display:grid;grid-template-columns:1fr;gap:30px;max-width:1100px;margin-top:30px;}
   .phil-head{font-family:var(--jp);font-weight:700;font-size:clamp(1.45rem,3.4vw,2.25rem);line-height:1.7;}
   .phil-head .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .phil-body p{font-size:1.02rem;color:var(--ink-soft);margin-bottom:1.15em;max-width:60ch;}
+  .phil-body p{font-size:1.02rem;color:var(--ink-soft);margin-bottom:1.15em;max-width:780px;}
 
   /* ---------- name origin ---------- */
-  .origin .rows{max-width:880px;margin-top:30px;border-top:1px solid var(--line);}
+  .origin .rows{max-width:1100px;margin-top:30px;border-top:1px solid var(--line);}
   .origin-row{display:grid;grid-template-columns:minmax(96px,1fr) 3.4fr;gap:clamp(16px,4vw,48px);align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line);}
   .origin-key{font-family:var(--latin);font-weight:600;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
   .origin-name{font-family:var(--jp);font-weight:700;font-size:1.15rem;margin-bottom:6px;}
-  .origin-desc{color:var(--ink-soft);font-size:.97rem;max-width:54ch;}
+  .origin-desc{color:var(--ink-soft);font-size:.97rem;max-width:700px;}
   .origin-desc .alt{color:var(--blue-deep);font-weight:500;}
   .origin-foot{margin-top:36px;max-width:760px;font-size:1.06rem;line-height:2.05;}
   .origin-foot .lead{font-family:var(--jp);font-weight:700;font-size:1.2rem;}
@@ -135,7 +139,7 @@
   .journey{background:var(--ink);color:#fff;overflow:hidden;}
   .journey .sec-tag{color:var(--blue-light);}
   .journey .sec-title{color:#fff;}
-  .journey .intro{max-width:62ch;margin:22px 0 10px;color:rgba(255,255,255,.72);font-size:1.02rem;line-height:2;}
+  .journey .intro{max-width:800px;margin:22px 0 10px;color:rgba(255,255,255,.72);font-size:1.02rem;line-height:2;}
   .journey .intro b{color:#fff;font-weight:700;}
   .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:56px;position:relative;}
   .steps::before{content:"";position:absolute;top:31px;left:7%;right:7%;height:2px;background:linear-gradient(90deg,var(--blue-light),rgba(142,197,255,.15));}
@@ -153,23 +157,26 @@
   }
   @media(max-width:460px){.steps{grid-template-columns:1fr;}}
 
-  /* ---------- services ---------- */
-  .svc-flag{display:inline-block;font-family:var(--latin);font-size:.72rem;letter-spacing:.16em;font-weight:600;color:var(--blue);border:1px solid rgba(37,99,235,.4);border-radius:999px;padding:5px 14px;margin:18px 0 36px;text-transform:uppercase;}
-  .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;}
-  .svc-card{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(26px,3.4vw,40px);min-height:280px;display:flex;flex-direction:column;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;overflow:hidden;text-decoration:none;color:inherit;}
-  .svc-card::after{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--grad);transition:width .4s ease;}
-  .svc-card:hover,.svc-card:focus-visible{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(27,58,167,.4);border-color:transparent;outline:none;}
-  .svc-card:hover::after,.svc-card:focus-visible::after{width:100%;}
-  .svc-no{font-family:var(--latin);font-weight:600;font-size:.95rem;color:var(--blue);margin-bottom:20px;}
-  .svc-name{font-family:var(--jp);font-weight:700;font-size:1.25rem;line-height:1.55;margin-bottom:14px;}
-  .svc-desc{font-size:.92rem;color:var(--ink-soft);line-height:1.95;flex:1;}
-  .svc-more{margin-top:20px;font-family:var(--latin);font-size:.76rem;letter-spacing:.06em;color:var(--blue);display:inline-flex;align-items:center;gap:7px;}
-  .svc-more::after{content:"→";transition:transform .3s;}
-  .svc-card:hover .svc-more::after,.svc-card:focus-visible .svc-more::after{transform:translateX(5px);}
-  .svc-card.future{background:var(--bg-soft);}
-  .svc-card.future .svc-name{color:var(--ink-soft);}
+  /* ---------- mission ---------- */
+  .mission{font-family:var(--jp);font-weight:700;font-size:clamp(1.12rem,2.4vw,1.55rem);line-height:1.95;border-left:3px solid var(--blue);padding-left:clamp(16px,2.4vw,26px);}
+  .more{margin-top:8px;}
+  .more a{font-family:var(--latin);font-size:.82rem;letter-spacing:.06em;color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:8px;}
+  .more a::after{content:"\2192";transition:transform .3s;}
+  .more a:hover::after{transform:translateX(5px);}
+
+  /* ---------- tsugi ---------- */
+  .tsugi-lead{max-width:800px;margin-top:22px;font-size:1.02rem;color:var(--ink-soft);line-height:2;}
+  .tsugi-lead b{color:var(--ink);font-weight:700;}
+  .tsugi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:22px;margin-top:46px;}
+  .tsugi-item{background:var(--bg-soft);border:1px solid var(--line);border-radius:18px;padding:clamp(24px,3vw,34px);}
+  .tsugi-item h3{font-family:var(--jp);font-weight:700;font-size:1.12rem;line-height:1.6;margin-bottom:10px;}
+  .tsugi-item p{font-size:.92rem;color:var(--ink-soft);line-height:1.95;}
+  .tsugi-shot{margin-bottom:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);}
+  .tsugi-shot img{width:100%;height:auto;display:block;}
+  .tsugi-foot{max-width:800px;margin-top:42px;font-size:1.02rem;color:var(--ink-soft);line-height:2;}
 
   /* ---------- members ---------- */
+  .mem-note{margin-top:34px;max-width:800px;color:var(--ink-soft);font-size:.94rem;line-height:1.95;}
   .members{background:var(--bg-soft);}
   .mem-sub{color:var(--ink-soft);font-size:.97rem;margin:16px 0 46px;}
   .mem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(24px,3vw,40px);}
@@ -219,9 +226,7 @@
     <div class="hdr-end">
       <nav class="nav">
         <a href="#philosophy">理念</a>
-        <a href="#origin">名前の由来</a>
-        <a href="#journey">構想</a>
-        <a href="#services">サービス</a>
+        <a href="#tsugi">Tsugi</a>
         <a href="#members">メンバー</a>
         <a href="#contact">お問い合わせ</a>
       </nav>
@@ -246,10 +251,10 @@
       <span class="badge"><span class="dot"></span>設立準備中 / In Preparation</span>
       <div class="hero-logo"><img src="AtriaL_logo.png" alt="AtriaL"></div>
       <h1>
-        <span class="ln l1"><span class="phr">働き方は、もっと</span><span class="phr"><span class="g">自由に選びなおせる</span></span></span>
-        <span class="ln l2"><span class="phr">AIが変える時代の、</span><span class="phr">その入口に</span></span>
+        <span class="ln l1"><span class="phr">言葉にならない技を</span></span>
+        <span class="ln l2"><span class="phr"><span class="g">誰もが学べる形に</span></span></span>
       </h1>
-      <p class="sub">決められたレールの上ではなく、本当にワクワクすることを選んで生きていく。AtriaL は、その最初の一歩をつくります</p>
+      <p class="sub"><span class="s">熟練の技は見て盗むものでした。</span><span class="s">AtriaL は暗黙知を AI が引き出し、誰でも学べる形に変える「Tsugi」を開発しています。</span></p>
       <div class="scroll-cue">Scroll<span></span></div>
     </div>
   </section>
@@ -259,97 +264,55 @@
     <span class="sec-tag reveal">Philosophy</span>
     <h2 class="sec-title reveal">理念</h2>
     <div class="phil-grid">
-      <p class="phil-head reveal">
-        <span class="phr">AIが、</span><span class="phr">仕事の前提を変えていく</span><br>
-        <span class="phr">だからこそ、</span><span class="phr">キャリアは、</span><span class="phr"><span class="g">自分のものになる</span></span>
-      </p>
+      <p class="mission reveal"><span class="s">労働が消えていく世界の中で、</span><span class="s">その変化の段階毎にAIとの共存を受け入れ支援しながら、</span><span class="s">人間が自身で楽しい「ikigai」を発見して行っていけるワクワクできる場所をつくり、</span><span class="s">人としての存在意義を見直す。</span></p>
       <div class="phil-body reveal">
-        <p>これまでのキャリアは、学歴や最初の就職で、その後の多くが決まってしまうものでした。けれど、AIが多くの仕事を変えていく時代には、その前提そのものが揺らいでいきます。</p>
-        <p>それは不安ではなく、チャンス。決められた道を一度降りて、本当にワクワクすることを選びなおせる——私たちは、そんな時代の入口に立っています。</p>
-        <p>AtriaL は、その「選びなおし」を支える場をつくります。ホワイトカラー／ブルーカラー、職種や肩書きの境界を越えて、誰もが新しい働き方に挑み、自分に合った道を見つけられるように。</p>
+        <p><span class="s">仕事が人の手から離れていく。</span><span class="s">怖い話に聞こえるかもしれません。</span><span class="s">私たちはそう受け取っていません。</span></p>
+        <p><span class="s">何のために働くのか。</span><span class="s">何をしているときが楽しいのか。</span><span class="s">問い返す余裕のなかったことを選び直せる時代が来ます。</span><span class="s">AtriaL はその入口をつくります。</span><span class="s">変化のどの段階にいる人も AI と並んで立てるように支えながら。</span></p>
       </div>
     </div>
   </section>
 
-  <!-- NAME ORIGIN -->
-  <section class="origin" id="origin">
-    <span class="sec-tag reveal">The Name</span>
-    <h2 class="sec-title reveal"><span class="phr">「AtriaL」という</span><span class="phr">名前に込めた想い</span></h2>
-    <div class="rows reveal">
-      <div class="origin-row">
-        <div class="origin-key">A</div>
-        <div>
-          <div class="origin-name">Atelier ／ アトリエ</div>
-          <p class="origin-desc">異なる背景を持つ人が集い、手を動かしながら何かを生み出す工房。肩書きを脇に置いて混ざりあえる場所。</p>
-        </div>
-      </div>
-      <div class="origin-row">
-        <div class="origin-key">tri</div>
-        <div>
-          <div class="origin-name">Trial ／ トライアル</div>
-          <p class="origin-desc">ワクワクすることに、まず挑んでみる。失敗も含めて「試せる」ことそのものに価値がある。</p>
-        </div>
-      </div>
-      <div class="origin-row">
-        <div class="origin-key">L</div>
-        <div>
-          <div class="origin-name">Learning ／ Liberty</div>
-          <p class="origin-desc">学びなおし（Learning）と、働き方を自分で選ぶ自由（Liberty）。<span class="alt">＋ Labor（働くことへの敬意）／ Leap（越境）</span>の意も重ねて。</p>
-        </div>
-      </div>
-    </div>
-    <p class="origin-foot reveal">
-      <span class="lead"><span class="phr">綴れば、</span><span class="phr"><span class="g">Atrial＝心房</span></span><span class="phr">。受け入れ、</span><span class="phr">送り出し、</span><span class="phr">絶えず巡りつづける器官</span></span><br>
-      <span class="tail">肩書きや前例に縛られず、人とキャリアが動きつづける——そんな社会を映す名前として</span>
-    </p>
+  <!-- WHERE WE START -->
+  <section class="journey" id="field">
+    <span class="sec-tag reveal">Where We Start</span>
+    <h2 class="sec-title reveal">現場から始める</h2>
+    <p class="intro reveal">AIが仕事を変えていく中で AtriaL が最初に向き合うのは現場です。</p>
+    <p class="intro reveal"><span class="s">教える時間は取れません。</span><span class="s">聞かれるたびに手が止まる。</span><span class="s">そうして受け継がれないまま終わっていく技があります。</span><span class="s">すでに困っている人がいて待ったがきかない。</span><span class="s">だからここから始めました。</span></p>
+    <p class="intro reveal"><span class="s">人がどこで働くか。</span><span class="s">何を ikigai とするか。</span><span class="s">その問いにも AtriaL は向き合っていきます。</span></p>
   </section>
 
-  <!-- JOURNEY / VISION -->
-  <section class="journey" id="journey">
-    <span class="sec-tag reveal">The Journey</span>
-    <h2 class="sec-title reveal">私たちの構想</h2>
-    <p class="intro reveal">大きなキャリアチェンジには、不安が付きもの。例えば、ホワイトカラーの人にとって、大学生にとって、ブルーカラーの仕事は、興味があっても「最初の一歩」が重い。情報がない、いきなりは怖い、人間関係が不安、続けられるか不安——。AtriaL は、<b>「知る → 試す → 描く → 続ける → 就く」</b>それぞれのジャーニーで直面する課題を、ひとつずつ解決します。</p>
-    <div class="steps reveal">
-      <div class="step"><div class="num">01</div><h4><small>Discover</small>知る</h4><p>身近でなかった仕事の世界を開き、興味を持つきっかけをつくる。</p></div>
-      <div class="step"><div class="num">02</div><h4><small>Try</small>試す</h4><p>本気度の要らない気軽な体験を通じて、その興味が"本物"かを確かめられる。</p></div>
-      <div class="step"><div class="num">03</div><h4><small>Envision</small>描く</h4><p>将来像や出口イメージを相談でき、安心してキャリアを選べる。</p></div>
-      <div class="step"><div class="num">04</div><h4><small>Sustain</small>続ける</h4><p>現場で続ける上での人間関係、師弟関係のストレスを、AIが支える。</p></div>
-      <div class="step"><div class="num">05</div><h4><small>Work</small>就く</h4><p>マッチングで、自分に合う仕事に出会える。</p></div>
-    </div>
-    <div class="both reveal"><span><b>本格的にキャリアチェンジをする人</b>も、<b>副業感覚で関わってみたい人</b>も、同じ入口から</span></div>
-  </section>
+  <!-- TSUGI -->
+  <section class="tsugi" id="tsugi">
+    <span class="sec-tag reveal">Tsugi ｜ 継</span>
+    <h2 class="sec-title reveal">現場の技を誰もが分かる形に</h2>
+    <p class="tsugi-lead reveal"><span class="s">技が受け継がれないのは教える気がないからではありません。</span><span class="s">手が覚えていることを言葉にするのが難しいだけです。</span></p>
+    <p class="tsugi-lead reveal"><span class="s">Tsugi はその部分を AI が「なぜそうするのか」と聞き出します。</span><span class="s"><b>動画を撮るだけで写真つきのマニュアルになります。</b></span></p>
 
-  <!-- SERVICES -->
-  <section class="services" id="services">
-    <span class="sec-tag reveal">What We're Building</span>
-    <h2 class="sec-title reveal">サービス</h2>
-    <span class="svc-flag reveal">構想段階 / 仮</span>
-    <div class="svc-grid reveal">
-      <a class="svc-card" data-svc="1" href="coming-soon.html?svc=1">
-        <div class="svc-no">01</div>
-        <h3 class="svc-name">キャリア・プラットフォーム</h3>
-        <p class="svc-desc">「ブルーカラーで働く」という選択肢を、誰もが選べるものに。新卒も、転職も、副業も——それぞれのジャーニーにおける課題を解決する、課題解決型のキャリアプラットフォーム。</p>
-        <span class="svc-more">詳細を見る</span>
-      </a>
-      <a class="svc-card" data-svc="2" href="coming-soon.html?svc=2">
-        <div class="svc-no">02</div>
-        <h3 class="svc-name">AIによる現場の暗黙知のマニュアル化</h3>
-        <p class="svc-desc">熟練の技は「見て盗む」もの。その暗黙知が、人間関係の上下を際立たせ、学ぶ人には心理的ハードルに、企業には事業承継や人手不足の壁になる。現場の暗黙知をAIで構造化し、担い手と企業、双方の課題を解く。</p>
-        <span class="svc-more">詳細を見る</span>
-      </a>
-      <a class="svc-card future" data-svc="3" href="coming-soon.html?svc=3">
-        <div class="svc-no">03</div>
-        <h3 class="svc-name">その他（構想中）</h3>
-        <p class="svc-desc">プラットフォームの先に広がる構想を準備中。固まり次第アップデートします。</p>
-        <span class="svc-more">詳細を見る</span>
-      </a>
-      <a class="svc-card" data-svc="4" href="coming-soon.html?svc=4">
-        <div class="svc-no">04</div>
-        <h3 class="svc-name">コンサルティング事業</h3>
-        <p class="svc-desc">戦略コンサルティングファーム出身のメンバーが、企業の経営課題に伴走。事業戦略の立案から実行まで、ブティック型のコンサルティングとして課題解決を支援します。</p>
-        <span class="svc-more">詳細を見る</span>
-      </a>
+    <!-- 画面キャプチャ（入口 / AIの質問 / 完成 / チャット・多言語）が届いたら、
+         各 .tsugi-item の先頭に
+           <div class="tsugi-shot"><img src="tsugi_xxx.png" alt=""></div>
+         を差し込む。画像が無くてもレイアウトは成立する。 -->
+    <div class="tsugi-grid reveal">
+      <div class="tsugi-item">
+        <h3>撮ってアップするだけ</h3>
+        <p>スマホで撮った作業の動画をあげればマニュアルのもとができます。紙のマニュアルや手書きメモからでも始められます。</p>
+      </div>
+      <div class="tsugi-item">
+        <h3>AIが「なぜ？」を聞く</h3>
+        <p>ありきたりな手順書で終わらないよう AI が判断の理由を掘り下げます。答えるのは話すだけ。</p>
+      </div>
+      <div class="tsugi-item">
+        <h3>手順と理由と写真がそろう</h3>
+        <p>できあがるのはそのまま配れる編集可能なマニュアルです。</p>
+      </div>
+      <div class="tsugi-item">
+        <h3>新人は職人ではなくチャットに聞く</h3>
+        <p>同じことを何度も聞かれて手が止まる状況がなくなります。英語で聞けば英語で返り、中国語で聞けば中国語で返ります。</p>
+      </div>
     </div>
+
+    <p class="tsugi-foot reveal"><span class="s">ここに残った記録は人がいなくなった後も残ります。</span><span class="s">将来ロボットやAIが現場を手伝う時代が来ても、この記録が教える土台になります。</span></p>
+    <p class="more reveal"><a href="#contact">導入のご相談はお問い合わせから</a></p>
   </section>
 
   <!-- MEMBERS -->
@@ -390,6 +353,7 @@
       </div>
 
     </div>
+    <p class="mem-note reveal"><span class="s">3人はいずれも戦略コンサルティングファームの出身です。</span><span class="s">その経験を生かし、企業の経営課題に伴走するコンサルティングも行っています。</span></p>
   </section>
 
   <!-- CONTACT -->
@@ -426,18 +390,6 @@
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // service cards: click and dblclick both navigate to the detail page.
-  // The cards are already <a href="coming-soon.html?svc=N">, so single click
-  // works natively. We add a dblclick handler that performs the same nav
-  // (some browsers suppress the synthetic click on a fast double-click).
-  document.querySelectorAll('.svc-card').forEach(card => {
-    card.addEventListener('dblclick', (e) => {
-      e.preventDefault();
-      const href = card.getAttribute('href');
-      if (href) location.href = href;
-    });
-  });
 
   // ---------- contact form ----------
   // Send pipeline isolated so we can swap in a real transport later
